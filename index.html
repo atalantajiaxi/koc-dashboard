@@ -471,24 +471,23 @@ const sceneData = [
         图标:"🎬",图标色:"#F4A7B9",
         timings: [
           {label:"场景梗概",text:"办公场景+社交场景结合\nworkday me vs weekend me",link:"https://www.tiktok.com/@chiaraglucia/video/7620856166553324814"},
-          {label:"0-3s",text:"工作日和周末的场景对比，不同包包的工作日和周末的使用场景"},
-          {label:"4-17s",text:"场景和场景之间实现快速切换，穿插办公及社交等具有对比性的情节"}
+          {label:"分镜描述",text:"工作日和周末的场景对比，不同包包的工作日和周末的使用场景（包含通勤和社交），场景和场景之间实现快速切换，穿插办公及社交等具有对比性的情节"}
         ]
       },
       "vlog: A day with me": {
         图标:"📹",图标色:"#C4A4D4",
         timings: [
-          {label:"场景梗概",text:"工作日+周末（week in my life）",link:"https://www.tiktok.com/@lilymayedwards/video/7651278186268986646"},
-          {label:"0-3s",text:"工作日日常"},
-          {label:"4-17s",text:"按时间线推进，形成一周工作+放松的叙事闭环\n不同包包的工作日和周末的使用场景（包含通勤和社交）\n内容之间快速跳转，穿插朋友拍摄、社交等周末日常"},
-          {label:"信息点",text:"信息点分布密度前低后高"}
+          {label:"场景梗概",text:"工作日+周末（week in my life）\n▸ 案例1：lilymayedwards\n▸ 案例2：laurenmjohnsonn",
+           link:"https://www.tiktok.com/@lilymayedwards/video/7651278186268986646",
+           link2:"https://www.tiktok.com/@laurenmjohnsonn/video/7655468313283284255"},
+          {label:"分镜描述",text:"工作日日常-周末安排，按时间线推进，形成一周工作+放松的叙事闭环。不同包包的工作日和周末的使用场景（包含通勤和社交），并且内容之间快速跳转，穿插朋友拍摄、社交等周末日常情节。信息点分布密度前低后高"}
         ]
       },
       "OOTD & 变装": {
         图标:"👗",图标色:"#A8D4E6",
         timings: [
           {label:"场景梗概",text:"场景切换包切换",link:"https://www.tiktok.com/@linda.szaa/video/7548063807277518102"},
-          {label:"0-3s",text:"不同场景切换/包切换"}
+          {label:"分镜描述",text:"不同场景切换/包切换"}
         ]
       }
     }
@@ -497,10 +496,19 @@ const sceneData = [
 
 // ========== HELPERS ==========
 function esc(s) { return (s||'').replace(/\n/g,'<br>'); }
+function linkSvg() {
+  return '<svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M10 6v2H5v11h11v-5h2v6a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h6zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.586 5H13V3h8z"/></svg>';
+}
 function linkHtml(item) {
-  if (!item || !item.link) return '';
-  return `<br><a class="example-link" href="${item.link}" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M10 6v2H5v11h11v-5h2v6a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h6zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.586 5H13V3h8z"/></svg>参考案例</a>`;
+  if (!item) return '';
+  let html = '';
+  if (item.link) {
+    html += `<br><a class="example-link" href="${item.link}" target="_blank" rel="noopener">${linkSvg()}参考案例1</a>`;
+  }
+  if (item.link2) {
+    html += `<br><a class="example-link" href="${item.link2}" target="_blank" rel="noopener">${linkSvg()}参考案例2</a>`;
+  }
+  return html;
 }
 
 // ========== STRATEGY VIEW ==========
